@@ -139,8 +139,8 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 <script>
 /* ==================== SETTINGS: the only part you need to edit ==================== */
 window.QUIZ_CONFIG = {
-  // Paste the Google Apps Script web app URL here (it ends in /exec). Leave blank to test without saving.
-  sheetUrl: "",
+  // Where results go: the Zapier catch hook that adds each one to the Google Sheet. Leave blank to test without saving.
+  sheetUrl: "https://hooks.zapier.com/hooks/catch/5948508/zcvCyww1mCgN6qYO/",
   // Shown in the header, on the result card and in the venue reveal.
   eventName: "CR Smith Awards"
 };
@@ -487,15 +487,12 @@ function setSaved(msg, retry) { $("saved-msg").textContent = msg; $("retry").hid
 function send() {
   if (state.sent || !state.result) return;
   const a = byId[state.result];
-  const payload = {
-    name: state.name, animal: a.name, type: a.title, runnerUp: byId[state.runner].name,
-    answers: state.answers.map((j, i) => QUESTIONS[i].o[j].t),
-    questions: QUESTIONS.map(q => q.k),
-    animals: ANIMALS.map(x => x.name)
-  };
-  if (!CFG.sheetUrl) { setSaved("Not connected to the results sheet yet, so this result wasn’t saved.", false); console.warn("QUIZ_CONFIG.sheetUrl is empty: result not sent", payload); return; }
+  // Plain form fields: name, animal, result, runner_up, then a1 to a10 (the answer chosen for each question).
+  const payload = new URLSearchParams({ name: state.name, animal: a.name, result: a.title, runner_up: byId[state.runner].name });
+  state.answers.forEach((j, i) => payload.append(`a${i + 1}`, QUESTIONS[i].o[j].t));
+  if (!CFG.sheetUrl) { setSaved("Not connected to the results sheet yet, so this result wasn’t saved.", false); console.warn("QUIZ_CONFIG.sheetUrl is empty: result not sent", Object.fromEntries(payload)); return; }
   setSaved("Sending your result to the awards team…", false);
-  fetch(CFG.sheetUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+  fetch(CFG.sheetUrl, { method: "POST", mode: "no-cors", body: payload })
     .then(() => { state.sent = true; save(); setSaved("Your result has gone to the awards team.", false); })
     .catch(() => { setSaved("Couldn’t reach the results sheet. Check your signal, then", true); });
 }
