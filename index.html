@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>What kind of seller are you?</title>
-<meta name="description" content="Ten questions about how you sell. Your result comes with a clue to this year’s awards venue.">
-<meta property="og:title" content="What kind of seller are you?">
-<meta property="og:description" content="Ten questions about how you sell. Your result comes with a clue to this year’s awards venue.">
+<title>Which animal matches your selling style?</title>
+<meta name="description" content="Ten questions about how you sell. Find out which animal matches your selling style, then find out where this year’s awards will be held.">
+<meta property="og:title" content="Which animal matches your selling style?">
+<meta property="og:description" content="Ten questions about how you sell. Find out which animal matches your selling style, then find out where this year’s awards will be held.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,8 +88,8 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 .ph-big img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .card-text{text-align:center;padding:16px 6px 0}
 .who{margin:0 0 2px;font:italic 400 20px/1.3 Fraunces,Georgia,serif;color:#c9d0ea}
-.rtype{font-size:clamp(34px,9.6vw,46px);margin:0 0 8px;outline:none}
-.ranimal{margin:0;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+.rhead{font-size:clamp(34px,9.6vw,46px);margin:0 0 8px;outline:none}
+.rstyle{margin:0;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
 .strength{margin:16px 4px 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}
 .strength .lbl{color:#aab3d6;margin-bottom:4px}
 .strength p{margin:0;font-size:16.5px;font-weight:600;line-height:1.45}
@@ -152,9 +152,9 @@ window.QUIZ_CONFIG = {
   <main>
     <section id="s-start" class="screen">
       <div class="clue-box bleed" aria-hidden="true"><img class="clue" src="images/clue.jpg" alt="" width="1120" height="560"></div>
-      <p class="kicker">Ten questions. One result. One clue.</p>
-      <h1 class="title">What kind of seller are <span class="g">you</span>?</h1>
-      <p class="lead">Ten questions about how you sell. Your result comes with a clue to where this year’s awards will be held.</p>
+      <p class="kicker">Ten questions. Ten animals.</p>
+      <h1 class="title">Which <span class="g">animal</span> matches your selling style?</h1>
+      <p class="lead">Tell us how you sell and we’ll match you to one of ten animals. Once you have your result, we’ll reveal where this year’s awards will be held.</p>
       <form id="start-form" class="start" novalidate>
         <label for="name">Your name</label>
         <input id="name" name="name" autocomplete="name" maxlength="40" placeholder="First and last name" required>
@@ -184,8 +184,8 @@ window.QUIZ_CONFIG = {
         <div class="ph-big"><img id="r-img" alt="" width="1080" height="1350"></div>
         <div class="card-text">
           <p class="who" id="r-who">Name</p>
-          <h1 class="rtype" id="r-type" tabindex="-1">Result</h1>
-          <p class="ranimal" id="r-animal">Animal</p>
+          <h1 class="rhead" id="r-animal" tabindex="-1">Animal</h1>
+          <p class="rstyle" id="r-style">Selling style</p>
         </div>
         <div class="strength"><span class="lbl">Your strength</span><p id="r-power"></p></div>
       </article>
@@ -194,7 +194,7 @@ window.QUIZ_CONFIG = {
       <aside class="venue" id="venue">
         <span class="lbl">This year’s venue</span>
         <h2>Edinburgh Zoo</h2>
-        <p>Your animal was the clue. This year’s <span data-event>CR Smith Awards</span> will be held at Edinburgh Zoo, home to all ten animals in this quiz.</p>
+        <p>The animals were the clue. This year’s <span data-event>CR Smith Awards</span> will be held at Edinburgh Zoo, home to all ten animals in this quiz.</p>
       </aside>
       <p class="blurb" id="r-blurb"></p>
       <article class="notes">
@@ -455,7 +455,7 @@ function score(ans) {
 }
 
 function wait() {
-  const lines = ["Working out your result…", "Matching your answers…", "Comparing all ten results…", "Revealing your result and this year’s venue…"];
+  const lines = ["Working out your result…", "Matching your answers…", "Comparing all ten animals…", "Revealing your animal and this year’s venue…"];
   const sec = $("s-load");
   sec.classList.remove("loading-on"); void sec.offsetWidth; sec.classList.add("loading-on");
   return new Promise(done => {
@@ -479,7 +479,7 @@ async function reveal() {
   show("s-result");
   const sec = $("s-result");
   sec.classList.remove("in"); void sec.offsetWidth; sec.classList.add("in");
-  $("r-type").focus({ preventScroll: true });
+  $("r-animal").focus({ preventScroll: true });
 }
 
 /* ---------- Google Sheet ---------- */
@@ -503,8 +503,8 @@ function renderResult(id, name) {
   $("r-img").src = big(a);
   $("r-img").style.objectPosition = `50% ${POS[a.id] ?? 40}%`;
   $("r-who").textContent = name;
-  $("r-type").textContent = a.title;
   $("r-animal").textContent = a.name;
+  $("r-style").textContent = a.title;
   $("r-power").textContent = a.power;
   $("r-blurb").textContent = a.blurb;
   $("r-habitat").textContent = a.habitat;
@@ -515,7 +515,7 @@ function renderResult(id, name) {
   $("p-img").src = small(pal);
   $("r-pal").textContent = `${pal.name}. ${a.palWhy}`;
   $("venue-top").textContent = "Edinburgh Zoo";
-  $("zoo").innerHTML = ANIMALS.map(x => `<figure class="beast${x.id === id ? " me" : ""}"><div class="ph"><img src="${small(x)}" alt="" width="480" height="600" loading="lazy" decoding="async">${x.id === id ? "<em>You</em>" : ""}<figcaption><strong>${x.title}</strong><span>${x.name}</span></figcaption></div><p>${x.short}</p></figure>`).join("");
+  $("zoo").innerHTML = ANIMALS.map(x => `<figure class="beast${x.id === id ? " me" : ""}"><div class="ph"><img src="${small(x)}" alt="" width="480" height="600" loading="lazy" decoding="async">${x.id === id ? "<em>You</em>" : ""}<figcaption><strong>${x.name}</strong><span>${x.title}</span></figcaption></div><p>${x.short}</p></figure>`).join("");
 }
 
 /* ---------- events ---------- */
