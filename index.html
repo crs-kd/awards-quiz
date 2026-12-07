@@ -19,7 +19,7 @@
      (#F26A1B for fills and large type; #C2520B for small text on white)
    TYPE Fraunces for display (italic for asides), Figtree for text and labels
    LAYOUT one phone-width column; the result card fits one phone screen so reps can screenshot it */
-:root{--navy:#041244;--ink2:#4a5680;--orange:#F26A1B;--orange-t:#C2520B;--tint:#f3f5fa;--line:#dfe3ee;--r:6px;--card:14px;--padl:max(16px,env(safe-area-inset-left));--padr:max(16px,env(safe-area-inset-right));color-scheme:light}
+:root{--navy:#041244;--ink2:#4a5680;--orange:#F26A1B;--orange-t:#C2520B;--tint:#f3f5fa;--line:#dfe3ee;--r:2px;--card:2px;--padl:max(16px,env(safe-area-inset-left));--padr:max(16px,env(safe-area-inset-right));color-scheme:light}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -66,7 +66,7 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 #q{font-size:clamp(26px,6.8vw,34px);margin:0 0 24px;outline:none}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:#fff;color:var(--navy);border:1px solid #d3d9e8;border-radius:var(--r);padding:15px 16px;min-height:60px;font:500 16px/1.45 Figtree,sans-serif;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
-.opt b{flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--orange);border-radius:4px;color:var(--orange-t);font-size:13px;font-weight:800;transition:inherit}
+.opt b{flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--orange);border-radius:var(--r);color:var(--orange-t);font-size:13px;font-weight:800;transition:inherit}
 .opt:hover{border-color:var(--navy);background:var(--tint)}
 .opt[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
 .opt[aria-pressed=true] b{background:var(--orange);border-color:var(--orange);color:var(--navy)}
@@ -81,8 +81,7 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 
 /* result card: sized to fit one phone screen so it can be screenshotted */
 .card{background:var(--navy);color:#fff;border-radius:var(--card);padding:16px 16px 20px;box-shadow:0 12px 32px rgba(4,18,68,.2)}
-.card-top{margin:2px 4px 12px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
-.ph-big{border-radius:9px;overflow:hidden;background:#0b1c58}
+.ph-big{border-radius:var(--r);overflow:hidden;background:#0b1c58}
 .ph-big img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .card-text{text-align:center;padding:16px 6px 0}
 .who{margin:0 0 2px;font:italic 400 20px/1.3 Fraunces,Georgia,serif;color:#c9d0ea}
@@ -91,12 +90,11 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 .strength{margin:16px 4px 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}
 .strength .lbl{color:#aab3d6;margin-bottom:4px}
 .strength p{margin:0;font-size:16.5px;font-weight:600;line-height:1.45}
-.shot{margin:12px 0 0;text-align:center;font-size:13.5px;color:var(--ink2)}
-.saved{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;font-size:13.5px;color:var(--ink2);margin:2px 0 0}
+.saved{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;font-size:13.5px;color:var(--ink2);margin:12px 0 0}
 .saved .link{font-size:14px;min-height:36px;padding:0}
 .in .card{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 .in .ph-big img{animation:settle 1.2s cubic-bezier(.2,.7,.2,1) both}
-.venue{background:var(--orange);color:var(--navy);border-radius:var(--card);padding:22px;margin:22px 0 0}
+.venue{background:var(--orange);color:var(--navy);border-radius:var(--card);padding:22px;margin:36px 0 0}
 .venue .lbl{color:var(--navy)}
 .venue h2{font-size:clamp(38px,10.5vw,54px);margin:2px 0 10px}
 .venue p{margin:0;font-weight:500}
@@ -109,11 +107,11 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 .notes dl div:first-child{border-top:0}
 .notes dt{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
 .notes dd{margin:4px 0 0;font-size:17px;font-weight:500}
-.fact{background:var(--navy);color:#fff;border-radius:var(--card);padding:18px 20px;margin:0 0 12px}
+.fact{background:var(--navy);color:#fff;border-radius:var(--card);padding:18px 20px;margin:12px 0 0}
 .fact .lbl{color:var(--orange)}
 .fact p{margin:0}
 .pal{display:flex;gap:16px;align-items:center;background:var(--tint);border-radius:var(--card);padding:14px 16px}
-.pal img{flex:none;width:64px;height:80px;object-fit:cover;border-radius:6px}
+.pal img{flex:none;width:64px;height:80px;object-fit:cover;border-radius:var(--r)}
 .pal p{margin:0;font-weight:600}
 .sub{font-size:30px;margin:42px 0 16px}
 .zoo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
@@ -126,7 +124,7 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 .ph span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-top:4px}
 .beast p{margin:8px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.4}
 .beast.me .ph{box-shadow:0 0 0 3px var(--orange)}
-.beast em{position:absolute;top:8px;left:8px;background:var(--orange);color:var(--navy);font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;border-radius:3px}
+.beast em{position:absolute;top:8px;left:8px;background:var(--orange);color:var(--navy);font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;border-radius:var(--r)}
 .again{text-align:center;margin:28px 0 0}
 .link{background:none;border:0;color:var(--navy);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:5px;font:700 16px Figtree,sans-serif;cursor:pointer;min-height:44px;padding:0 8px}
 .credit{text-align:center;font-size:12px;color:var(--ink2);margin:20px 0 0}
@@ -139,7 +137,7 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 window.QUIZ_CONFIG = {
   // Where results go: the Zapier catch hook that adds each one to the Google Sheet. Leave blank to test without saving.
   sheetUrl: "https://hooks.zapier.com/hooks/catch/5948508/zcvCyww1mCgN6qYO/",
-  // Shown in the header, on the result card and in the venue reveal.
+  // Shown in the header and in the venue reveal.
   eventName: "CR Smith Awards 2026"
 };
 </script>
@@ -176,7 +174,6 @@ window.QUIZ_CONFIG = {
 
     <section id="s-result" class="screen" hidden>
       <article class="card" id="card">
-        <p class="card-top" data-event>CR Smith Awards 2026</p>
         <div class="ph-big"><img id="r-img" alt="" width="1080" height="1350"></div>
         <div class="card-text">
           <p class="who" id="r-who">Name</p>
@@ -185,13 +182,7 @@ window.QUIZ_CONFIG = {
         </div>
         <div class="strength"><span class="lbl">Your strength</span><p id="r-power"></p></div>
       </article>
-      <p class="shot">Screenshot your card to share it.</p>
       <p class="saved" id="saved"><span id="saved-msg"></span><button class="link" id="retry" type="button" hidden>Try again</button></p>
-      <aside class="venue" id="venue">
-        <span class="lbl">This year’s venue</span>
-        <h2>Edinburgh Zoo</h2>
-        <p>The animals were the clue. The <span data-event>CR Smith Awards 2026</span> will be held at Edinburgh Zoo, home to all ten animals in this quiz.</p>
-      </aside>
       <p class="blurb" id="r-blurb"></p>
       <article class="notes">
         <h2>Enclosure notes</h2>
@@ -202,11 +193,16 @@ window.QUIZ_CONFIG = {
           <div><dt>Watch out for</dt><dd id="r-roast"></dd></div>
         </dl>
       </article>
-      <aside class="fact"><span class="lbl">Real zoo fact</span><p id="r-fact"></p></aside>
       <div class="pal">
         <img id="p-img" alt="" width="480" height="600">
         <div><span class="lbl">Best team-up</span><p id="r-pal"></p></div>
       </div>
+      <aside class="venue" id="venue">
+        <span class="lbl">This year’s venue</span>
+        <h2>Edinburgh Zoo</h2>
+        <p>The <span data-event>CR Smith Awards 2026</span> will be held at Edinburgh Zoo, home to all ten animals in this quiz.</p>
+      </aside>
+      <aside class="fact"><span class="lbl">Real zoo fact</span><p id="r-fact"></p></aside>
       <h2 class="sub">Meet the whole zoo</h2>
       <div class="zoo" id="zoo"></div>
       <p class="again"><button class="link" id="again" type="button">Take the quiz again</button></p>
@@ -515,7 +511,12 @@ function renderResult(id, name) {
   $("r-fact").textContent = a.fact;
   $("p-img").src = small(pal);
   $("r-pal").textContent = `${pal.name}. ${a.palWhy}`;
-  $("venue-top").textContent = "Edinburgh Zoo";
+  // The header names the venue only once the venue box scrolls into view, so it doesn't give the reveal away early.
+  const venueTop = $("venue-top");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { venueTop.textContent = "Edinburgh Zoo"; io.disconnect(); } });
+    io.observe($("venue"));
+  } else venueTop.textContent = "Edinburgh Zoo";
   $("zoo").innerHTML = ANIMALS.map(x => `<figure class="beast${x.id === id ? " me" : ""}"><div class="ph"><img src="${small(x)}" alt="" width="480" height="600" loading="lazy" decoding="async">${x.id === id ? "<em>You</em>" : ""}<figcaption><strong>${x.name}</strong><span>${x.title}</span></figcaption></div><p>${x.short}</p></figure>`).join("");
 }
 
