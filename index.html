@@ -10,14 +10,14 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400..700&display=swap">
 <style>
 /* VOICE an awards-launch quiz: plain, warm and sincere
    IDEA a which-animal selling quiz; one button reveals the venue and the rep’s animal together, on one screen
    PICTURE Adobe Stock photos; the start shows only a close-up of fur, the animal arrives with the result
    COLOUR white ground, CR Smith navy for type and the venue block, orange only for buttons and accents
      (#F26A1B for fills and large type; #C2520B for small text on white)
-   TYPE Fraunces for display (italic for asides), Figtree for text and labels
+   TYPE Fraunces for display (regular weight for asides, no italics), Figtree for text and labels
    LAYOUT one phone-width column; on the result, the venue in full, then the rep’s animal card */
 :root{--navy:#041244;--ink2:#4a5680;--orange:#F26A1B;--orange-t:#C2520B;--tint:#f3f5fa;--line:#dfe3ee;--r:2px;--card:2px;--padl:max(16px,env(safe-area-inset-left));--padr:max(16px,env(safe-area-inset-right));color-scheme:light}
 [hidden]{display:none!important}
@@ -29,7 +29,7 @@ img{max-width:100%}
 .top{display:flex;justify-content:center;padding:16px 0 14px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
 .top b{color:var(--navy)}
 h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-optical-sizing:auto;letter-spacing:-.02em;line-height:1.04;text-wrap:balance;margin:0}
-.g{font-style:italic;font-weight:500;color:var(--orange)}
+.g{font-weight:400;color:var(--orange)}
 .lbl,label{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-t);margin:0 0 6px}
 .bleed{margin-left:calc(var(--padl) * -1);margin-right:calc(var(--padr) * -1)}
 @media(min-width:632px){.bleed{margin-left:0;margin-right:0;border-radius:var(--r)}}
@@ -63,7 +63,7 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 .trail i{flex:1;height:3px;background:var(--line);transition:background-color .2s}
 .trail i.on{background:var(--orange)}
 .trail i.now{background:var(--navy)}
-.qnum{margin:0 0 8px;font:italic 500 60px/1 Fraunces,Georgia,serif;color:var(--orange)}
+.qnum{margin:0 0 8px;font:400 60px/1 Fraunces,Georgia,serif;color:var(--orange)}
 #q{font-size:clamp(26px,6.8vw,34px);margin:0 0 24px;outline:none}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:#fff;color:var(--navy);border:1px solid #d3d9e8;border-radius:var(--r);padding:15px 16px;min-height:60px;font:500 16px/1.45 Figtree,sans-serif;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
@@ -78,7 +78,7 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 .meter{width:min(260px,70vw);height:4px;border-radius:2px;background:var(--line);overflow:hidden}
 .meter i{display:block;height:100%;background:var(--orange);transform-origin:left;transform:scaleX(0)}
 .loading-on .meter i{animation:fill 3s cubic-bezier(.4,0,.2,1) forwards}
-.loading{margin:0;font:italic 500 21px/1.3 Fraunces,Georgia,serif;color:var(--ink2)}
+.loading{margin:0;font:400 21px/1.3 Fraunces,Georgia,serif;color:var(--ink2)}
 
 /* result: the venue in navy, then the rep's animal card on white */
 .venue{background:var(--navy);color:#fff;overflow:hidden}
@@ -86,13 +86,14 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 .vtext{padding:16px 20px 24px}
 .venue .lbl{color:var(--orange);margin:0 0 6px}
 .vname{margin:0 0 14px;font:600 clamp(34px,12.5vw,72px)/1 Fraunces,Georgia,serif;letter-spacing:-.02em;white-space:nowrap}
-.vpre{display:block;font-size:.5em;font-style:italic;font-weight:500;line-height:1.15;letter-spacing:0;margin-bottom:.12em;color:#c9d0ea}
+.vpre{display:block;font-size:.5em;font-weight:400;line-height:1.15;letter-spacing:0;margin-bottom:.12em;color:#c9d0ea}
 .vline{margin:0;font-size:16px;font-weight:500;color:#dfe3f3}
-.card{margin:24px 0 0}
+.sub.yours{margin:28px 0 14px}
+.card{margin:0}
 .ph-big{border-radius:var(--r);overflow:hidden;background:var(--tint)}
 .ph-big img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .card-text{text-align:center;padding:14px 6px 0}
-.who{margin:0 0 2px;font:italic 400 20px/1.3 Fraunces,Georgia,serif;color:var(--ink2)}
+.who{margin:0 0 2px;font:400 20px/1.3 Fraunces,Georgia,serif;color:var(--ink2)}
 .rhead{font-size:clamp(34px,9.6vw,46px);margin:0 0 4px;outline:none}
 .rstyle{margin:0;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-t)}
 .strength{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
@@ -104,8 +105,9 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 .in .vtext .lbl{animation:rise .6s cubic-bezier(.2,.7,.2,1) .3s both}
 .in .vname{animation:rise .9s cubic-bezier(.2,.7,.2,1) .45s both}
 .in .vline{animation:rise .7s cubic-bezier(.2,.7,.2,1) .75s both}
-.in .card{animation:rise .7s cubic-bezier(.2,.7,.2,1) 1.1s both}
-.in .ph-big img{animation:settle 1.2s cubic-bezier(.2,.7,.2,1) 1.1s both}
+.in .yours{animation:rise .7s cubic-bezier(.2,.7,.2,1) 1.05s both}
+.in .card{animation:rise .7s cubic-bezier(.2,.7,.2,1) 1.2s both}
+.in .ph-big img{animation:settle 1.2s cubic-bezier(.2,.7,.2,1) 1.2s both}
 
 .blurb{font-size:17px;margin:28px 0 0;color:#26315c}
 .notes{margin:30px 0 18px;padding-top:24px;border-top:1px solid var(--line)}
@@ -189,6 +191,7 @@ window.QUIZ_CONFIG = {
           <p class="vline">The <span data-event>CR Smith Awards 2026</span> will be held in the Macmillan Room, at the zoo that’s home to all ten animals in this quiz.</p>
         </div>
       </header>
+      <h2 class="sub yours">Your animal</h2>
       <article class="card" id="card">
         <div class="ph-big"><img id="r-img" alt="" width="1080" height="1350"></div>
         <div class="card-text">
