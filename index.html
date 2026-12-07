@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
 <style>
 /* VOICE an awards-launch quiz: plain, warm and sincere
-   IDEA a selling-style quiz whose result carries a clue (an animal) to the secret venue
+   IDEA a which-animal selling quiz; the result reveals the venue first, then the rep’s animal from its residents
    PICTURE Adobe Stock photos; the start shows only a close-up of fur, the animal arrives with the result
    COLOUR white ground, CR Smith navy for type and the result card, orange accent
      (#F26A1B for fills and large type; #C2520B for small text on white)
@@ -80,25 +80,25 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 .loading{margin:0;font:italic 500 21px/1.3 Fraunces,Georgia,serif;color:var(--ink2)}
 
 /* result card: sized to fit one phone screen so it can be screenshotted */
-.card{background:var(--navy);color:#fff;border-radius:var(--card);padding:16px 16px 20px;box-shadow:0 12px 32px rgba(4,18,68,.2)}
+.card{background:var(--navy);color:#fff;border-radius:var(--card);padding:14px 14px 16px;box-shadow:0 12px 32px rgba(4,18,68,.2)}
 .ph-big{border-radius:var(--r);overflow:hidden;background:#0b1c58}
-.ph-big img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.card-text{text-align:center;padding:16px 6px 0}
+.ph-big img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.card-text{text-align:center;padding:12px 6px 0}
 .who{margin:0 0 2px;font:italic 400 20px/1.3 Fraunces,Georgia,serif;color:#c9d0ea}
-.rhead{font-size:clamp(34px,9.6vw,46px);margin:0 0 8px;outline:none}
+.rhead{font-size:clamp(34px,9.6vw,46px);margin:0 0 4px}
 .rstyle{margin:0;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
-.strength{margin:16px 4px 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}
+.strength{margin:12px 4px 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
 .strength .lbl{color:#aab3d6;margin-bottom:4px}
-.strength p{margin:0;font-size:16.5px;font-weight:600;line-height:1.45}
+.strength p{margin:0;font-size:16px;font-weight:600;line-height:1.4}
 .saved{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;font-size:13.5px;color:var(--ink2);margin:12px 0 0}
 .saved .link{font-size:14px;min-height:36px;padding:0}
-.in .card{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.in .card{animation:rise .7s cubic-bezier(.2,.7,.2,1) .35s both}
 .in .ph-big img{animation:settle 1.2s cubic-bezier(.2,.7,.2,1) both}
-.venue{background:var(--orange);color:var(--navy);border-radius:var(--card);padding:22px;margin:36px 0 0}
-.venue .lbl{color:var(--navy)}
-.venue h2{font-size:clamp(38px,10.5vw,54px);margin:2px 0 10px}
-.venue p{margin:0;font-weight:500}
-.in .venue{animation:rise .8s cubic-bezier(.2,.7,.2,1) .5s both}
+.venue{background:var(--orange);color:var(--navy);border-radius:var(--card);padding:12px 14px 14px;margin:0 0 8px}
+.venue .lbl{color:var(--navy);margin-bottom:2px}
+.venue h1{font-size:clamp(30px,8.2vw,40px);margin:0 0 4px;outline:none}
+.venue p{margin:0;font-size:15px;font-weight:500;line-height:1.4}
+.in .venue{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 .blurb{font-size:17px;margin:28px 0 0;color:#26315c}
 .notes{margin:30px 0 18px;padding-top:24px;border-top:1px solid var(--line)}
 .notes h2{font-size:30px}
@@ -107,7 +107,7 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 .notes dl div:first-child{border-top:0}
 .notes dt{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
 .notes dd{margin:4px 0 0;font-size:17px;font-weight:500}
-.fact{background:var(--navy);color:#fff;border-radius:var(--card);padding:18px 20px;margin:12px 0 0}
+.fact{background:var(--navy);color:#fff;border-radius:var(--card);padding:18px 20px;margin:0 0 12px}
 .fact .lbl{color:var(--orange)}
 .fact p{margin:0}
 .pal{display:flex;gap:16px;align-items:center;background:var(--tint);border-radius:var(--card);padding:14px 16px}
@@ -173,11 +173,16 @@ window.QUIZ_CONFIG = {
     </section>
 
     <section id="s-result" class="screen" hidden>
+      <header class="venue" id="venue">
+        <span class="lbl">This year’s venue</span>
+        <h1 id="r-venue" tabindex="-1">Edinburgh Zoo</h1>
+        <p>Your answers have matched you with one of its animals.</p>
+      </header>
       <article class="card" id="card">
         <div class="ph-big"><img id="r-img" alt="" width="1080" height="1350"></div>
         <div class="card-text">
           <p class="who" id="r-who">Name</p>
-          <h1 class="rhead" id="r-animal" tabindex="-1">Animal</h1>
+          <h2 class="rhead" id="r-animal">Animal</h2>
           <p class="rstyle" id="r-style">Selling style</p>
         </div>
         <div class="strength"><span class="lbl">Your strength</span><p id="r-power"></p></div>
@@ -193,16 +198,11 @@ window.QUIZ_CONFIG = {
           <div><dt>Watch out for</dt><dd id="r-roast"></dd></div>
         </dl>
       </article>
+      <aside class="fact"><span class="lbl">Real zoo fact</span><p id="r-fact"></p></aside>
       <div class="pal">
         <img id="p-img" alt="" width="480" height="600">
         <div><span class="lbl">Best team-up</span><p id="r-pal"></p></div>
       </div>
-      <aside class="venue" id="venue">
-        <span class="lbl">This year’s venue</span>
-        <h2>Edinburgh Zoo</h2>
-        <p>The <span data-event>CR Smith Awards 2026</span> will be held at Edinburgh Zoo, home to all ten animals in this quiz.</p>
-      </aside>
-      <aside class="fact"><span class="lbl">Real zoo fact</span><p id="r-fact"></p></aside>
       <h2 class="sub">Meet the whole zoo</h2>
       <div class="zoo" id="zoo"></div>
       <p class="again"><button class="link" id="again" type="button">Take the quiz again</button></p>
@@ -405,6 +405,8 @@ function load() { try { return JSON.parse(sessionStorage.getItem(KEY) || "null")
 /* ---------- screens ---------- */
 function show(id) {
   document.querySelectorAll(".screen").forEach(s => { s.hidden = s.id !== id; });
+  // On the result the venue box is the reveal, so the header doesn't repeat it.
+  $("venue-top").hidden = id === "s-result";
   window.scrollTo(0, 0);
 }
 
@@ -452,7 +454,7 @@ function score(ans) {
 }
 
 function wait() {
-  const lines = ["Working out your result…", "Matching your answers…", "Comparing all ten animals…", "Revealing your animal and this year’s venue…"];
+  const lines = ["Working out your result…", "Matching your answers…", "Comparing all ten animals…", "Revealing this year’s venue and your animal…"];
   const sec = $("s-load");
   sec.classList.remove("loading-on"); void sec.offsetWidth; sec.classList.add("loading-on");
   return new Promise(done => {
@@ -476,7 +478,7 @@ async function reveal() {
   show("s-result");
   const sec = $("s-result");
   sec.classList.remove("in"); void sec.offsetWidth; sec.classList.add("in");
-  $("r-animal").focus({ preventScroll: true });
+  $("r-venue").focus({ preventScroll: true });
 }
 
 /* ---------- Google Sheet ---------- */
@@ -511,12 +513,7 @@ function renderResult(id, name) {
   $("r-fact").textContent = a.fact;
   $("p-img").src = small(pal);
   $("r-pal").textContent = `${pal.name}. ${a.palWhy}`;
-  // The header names the venue only once the venue box scrolls into view, so it doesn't give the reveal away early.
-  const venueTop = $("venue-top");
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { venueTop.textContent = "Edinburgh Zoo"; io.disconnect(); } });
-    io.observe($("venue"));
-  } else venueTop.textContent = "Edinburgh Zoo";
+  $("venue-top").textContent = "Edinburgh Zoo";
   $("zoo").innerHTML = ANIMALS.map(x => `<figure class="beast${x.id === id ? " me" : ""}"><div class="ph"><img src="${small(x)}" alt="" width="480" height="600" loading="lazy" decoding="async">${x.id === id ? "<em>You</em>" : ""}<figcaption><strong>${x.name}</strong><span>${x.title}</span></figcaption></div><p>${x.short}</p></figure>`).join("");
 }
 
