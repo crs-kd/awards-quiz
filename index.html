@@ -135,10 +135,8 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 .beast p{margin:8px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.4}
 .beast.me .ph{box-shadow:0 0 0 3px var(--orange)}
 .beast em{position:absolute;top:8px;left:8px;background:var(--orange);color:var(--navy);font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;border-radius:var(--r)}
-.again{margin:28px 0 0}
-.again .link{padding:0}
 .link{background:none;border:0;color:var(--navy);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:5px;font:700 16px Figtree,sans-serif;cursor:pointer;min-height:44px;padding:0 8px}
-.credit{font-size:12px;color:var(--ink2);margin:20px 0 0}
+.credit{font-size:12px;color:var(--ink2);margin:28px 0 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.loading-on .meter i{transform:none}}
 </style>
 </head>
@@ -202,7 +200,7 @@ window.QUIZ_CONFIG = {
         </div>
         <div class="strength"><span class="lbl">Your strength</span><p id="r-power"></p></div>
       </article>
-      <p class="saved" id="saved"><span id="saved-msg"></span><button class="link" id="retry" type="button" hidden>Try again</button></p>
+      <p class="saved" id="saved" hidden><span id="saved-msg"></span><button class="link" id="retry" type="button" hidden>Try again</button></p>
       <p class="blurb" id="r-blurb"></p>
       <article class="notes">
         <h2>Enclosure notes</h2>
@@ -220,7 +218,6 @@ window.QUIZ_CONFIG = {
       </div>
       <h2 class="sub">Meet the whole zoo</h2>
       <div class="zoo" id="zoo"></div>
-      <p class="again"><button class="link" id="again" type="button">Take the quiz again</button></p>
       <p class="credit">Animal photos: Adobe Stock</p>
     </section>
   </main>
@@ -414,8 +411,9 @@ let state = fresh("");
 let busy = false;
 
 function fresh(name) { return { name: name, answers: [], step: 0, result: null, runner: null, sent: false }; }
-function save() { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-function load() { try { return JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+// Kept on the phone, so a rep who opens the link again sees their result rather than a new quiz. Each rep takes it once.
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function load() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
 
 /* ---------- screens ---------- */
 function show(id) {
@@ -502,18 +500,19 @@ function showIn(id) {
 }
 
 /* ---------- Google Sheet ---------- */
-function setSaved(msg, retry) { $("saved-msg").textContent = msg; $("retry").hidden = !retry; }
+// The page says nothing about saving unless a result fails to send, so the rep can try again.
+function setSaved(msg, retry) { $("saved-msg").textContent = msg; $("retry").hidden = !retry; $("saved").hidden = !msg; }
 function send() {
   if (state.sent || !state.result) return;
   const a = byId[state.result];
   // Plain form fields: name, animal, result, runner_up, then a1 to a10 (the answer chosen for each question).
   const payload = new URLSearchParams({ name: state.name, animal: a.name, result: a.title, runner_up: byId[state.runner].name });
   state.answers.forEach((j, i) => payload.append(`a${i + 1}`, QUESTIONS[i].o[j].t));
-  if (!CFG.sheetUrl) { setSaved("Not connected to the results sheet yet, so this result wasn’t saved.", false); console.warn("QUIZ_CONFIG.sheetUrl is empty: result not sent", Object.fromEntries(payload)); return; }
-  setSaved("Sending your result to the awards team…", false);
+  if (!CFG.sheetUrl) { console.warn("QUIZ_CONFIG.sheetUrl is empty: result not sent", Object.fromEntries(payload)); return; }
+  setSaved("", false);
   fetch(CFG.sheetUrl, { method: "POST", mode: "no-cors", body: payload })
-    .then(() => { state.sent = true; save(); setSaved("Your result has gone to the awards team.", false); })
-    .catch(() => { setSaved("Couldn’t reach the results sheet. Check your signal, then", true); });
+    .then(() => { state.sent = true; save(); setSaved("", false); })
+    .catch(() => { setSaved("Your result didn’t send. Check your signal, then", true); });
 }
 
 /* ---------- result ---------- */
@@ -554,7 +553,6 @@ $("back").addEventListener("click", () => {
 });
 $("reveal").addEventListener("click", reveal);
 $("retry").addEventListener("click", send);
-$("again").addEventListener("click", () => { state = fresh(state.name); save(); $("name").value = state.name; show("s-start"); });
 
 /* ---------- start ---------- */
 document.querySelectorAll("[data-event]").forEach(el => { el.textContent = CFG.eventName; });
@@ -571,7 +569,7 @@ if (saved && saved.name && Array.isArray(saved.answers)) {
   $("name").value = state.name;
   if (state.result && byId[state.result]) {
     renderResult(state.result, state.name);
-    if (CFG.sheetUrl && !state.sent) send(); else setSaved(state.sent ? "Your result has gone to the awards team." : "", false);
+    if (CFG.sheetUrl && !state.sent) send();
     show("s-result");
   } else if (state.answers.length) { renderQ(); show("s-quiz"); }
 }
