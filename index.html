@@ -75,19 +75,20 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 .reveal{width:100%;margin-top:18px}
 
 /* venue reveal: its own screen, as big a moment as the result */
-.big-reveal{background:var(--orange);color:var(--navy);padding:28px 20px 24px;min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center}
+.big-reveal{background:var(--orange);color:var(--navy);padding:0 20px 24px;min-height:calc(100svh - 64px);display:flex;flex-direction:column;overflow:hidden}
+.zoo-photo{position:relative;margin:0 -20px 20px;background:#c9561a}
+.zoo-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 65%}
+.zoo-photo figcaption{position:absolute;right:8px;bottom:5px;font-size:10px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .big-reveal .lbl{color:var(--navy);margin:0 0 6px}
-.big-reveal h1{font-size:clamp(64px,19vw,104px);line-height:.9;margin:0 0 18px;outline:none}
-.vline{margin:0;font-size:17px;font-weight:500}
-.herd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:22px 0}
-.herd img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--r);background:rgba(4,18,68,.15)}
-.ask{margin:0 0 14px;font:italic 500 26px/1.2 Fraunces,Georgia,serif}
+.big-reveal h1{font-size:clamp(56px,15.5vw,96px);line-height:.92;margin:0 0 14px;outline:none}
+.vline{margin:0;font-size:16px;font-weight:500}
+.ask{margin:auto 0 14px;padding-top:18px;font:italic 500 26px/1.2 Fraunces,Georgia,serif}
 .big-reveal .btn{width:100%}
-.in .big-reveal .lbl{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
-.in .big-reveal h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) .15s both}
-.in .vline{animation:rise .7s cubic-bezier(.2,.7,.2,1) .45s both}
-.in .herd img{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
-.in .ask,.in .big-reveal .btn{animation:rise .6s cubic-bezier(.2,.7,.2,1) 1.4s both}
+.in .zoo-photo img{animation:settle 1.4s cubic-bezier(.2,.7,.2,1) both}
+.in .big-reveal .lbl{animation:rise .6s cubic-bezier(.2,.7,.2,1) .3s both}
+.in .big-reveal h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) .45s both}
+.in .vline{animation:rise .7s cubic-bezier(.2,.7,.2,1) .75s both}
+.in .ask,.in .big-reveal .btn{animation:rise .6s cubic-bezier(.2,.7,.2,1) 1.3s both}
 
 /* loading */
 #s-load{display:grid;place-items:center;align-content:center;gap:22px;min-height:66svh;text-align:center}
@@ -144,6 +145,7 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 .again{text-align:center;margin:28px 0 0}
 .link{background:none;border:0;color:var(--navy);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:5px;font:700 16px Figtree,sans-serif;cursor:pointer;min-height:44px;padding:0 8px}
 .credit{text-align:center;font-size:12px;color:var(--ink2);margin:20px 0 0}
+.credit a{color:inherit}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.loading-on .meter i{transform:none}}
 </style>
 </head>
@@ -190,10 +192,13 @@ window.QUIZ_CONFIG = {
 
     <section id="s-venue" class="screen" hidden>
       <div class="big-reveal bleed">
+        <figure class="zoo-photo">
+          <img src="images/zoo.jpg" alt="The entrance lodge at Edinburgh Zoo" width="1080" height="720">
+          <figcaption>Photo: Leslie Barrie, CC BY-SA 2.0</figcaption>
+        </figure>
         <span class="lbl">This year’s venue</span>
         <h1 id="v-title" tabindex="-1">Edinburgh Zoo</h1>
         <p class="vline">The <span data-event>CR Smith Awards 2026</span> will be held at Edinburgh Zoo, home to all ten animals in this quiz.</p>
-        <div class="herd" id="herd" aria-hidden="true"></div>
         <p class="ask">Which one are you?</p>
         <button class="btn btn-n" id="to-result" type="button">Find out my animal</button>
       </div>
@@ -232,7 +237,7 @@ window.QUIZ_CONFIG = {
       <h2 class="sub">Meet the whole zoo</h2>
       <div class="zoo" id="zoo"></div>
       <p class="again"><button class="link" id="again" type="button">Take the quiz again</button></p>
-      <p class="credit">Photos: Adobe Stock</p>
+      <p class="credit">Animal photos: Adobe Stock. Edinburgh Zoo photo: Leslie Barrie, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, cropped.</p>
     </section>
   </main>
 </div>
@@ -499,8 +504,8 @@ async function reveal() {
   new Image().src = big(byId[r.win]);
   show("s-load");
   send();
-  // The ten animals on the venue screen, loaded while the result is worked out.
-  $("herd").innerHTML = ANIMALS.map((x, i) => `<img src="${small(x)}" alt="" width="480" height="600" style="object-position:50% ${POS[x.id] ?? 40}%;animation-delay:${(0.6 + i * 0.07).toFixed(2)}s">`).join("");
+  // The zoo photo for the venue screen, loaded while the result is worked out.
+  new Image().src = "images/zoo.jpg";
   await wait();
   renderResult(r.win, state.name);
   // First the venue gets its own screen, then the rep finds out their animal.
