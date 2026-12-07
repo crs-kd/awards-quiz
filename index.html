@@ -18,7 +18,7 @@
    COLOUR white ground, CR Smith navy for type and the venue block, orange only for buttons and accents
      (#F26A1B for fills and large type; #C2520B for small text on white)
    TYPE Fraunces for display, always in regular weight (italic for asides), Figtree for text and labels
-   LAYOUT one phone-width column, everything left-aligned except the centred header; on the result, the venue in full, then the rep’s animal card */
+   LAYOUT one phone-width column, everything left-aligned except the header and loading screen, which are centred; on the result, the venue in full, then the rep’s animal card */
 :root{--navy:#041244;--ink2:#4a5680;--orange:#F26A1B;--orange-t:#C2520B;--tint:#f3f5fa;--line:#dfe3ee;--r:2px;--card:2px;--padl:max(16px,env(safe-area-inset-left));--padr:max(16px,env(safe-area-inset-right));color-scheme:light}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
@@ -74,7 +74,7 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 .reveal{width:100%;margin-top:18px}
 
 /* loading */
-#s-load{display:grid;justify-items:start;align-content:center;gap:22px;min-height:66svh}
+#s-load{display:grid;place-items:center;align-content:center;gap:22px;min-height:66svh;text-align:center}
 .meter{width:min(260px,70vw);height:4px;border-radius:2px;background:var(--line);overflow:hidden}
 .meter i{display:block;height:100%;background:var(--orange);transform-origin:left;transform:scaleX(0)}
 .loading-on .meter i{animation:fill 3s cubic-bezier(.4,0,.2,1) forwards}
