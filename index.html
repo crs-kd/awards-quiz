@@ -31,7 +31,7 @@ img{max-width:100%}
 .top b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--orange);vertical-align:1px}
 h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-optical-sizing:auto;letter-spacing:-.02em;line-height:1.04;text-wrap:balance;margin:0}
 .g{font-style:italic;font-weight:500;color:var(--orange)}
-.lbl,.kicker,label{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-t);margin:0 0 6px}
+.lbl,label{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-t);margin:0 0 6px}
 .bleed{margin-left:calc(var(--padl) * -1);margin-right:calc(var(--padr) * -1)}
 @media(min-width:632px){.bleed{margin-left:0;margin-right:0;border-radius:var(--r)}}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -41,8 +41,7 @@ h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-optical-sizing:aut
 /* start */
 .clue-box{overflow:hidden;background:var(--tint)}
 .clue{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
-.kicker{margin:22px 0 10px}
-.title{font-size:clamp(36px,9.6vw,54px);margin:0 0 14px}
+.title{font-size:clamp(36px,9.6vw,54px);margin:24px 0 14px}
 .lead{font-size:17px;color:var(--ink2);margin:0 0 24px}
 .start{display:grid;gap:10px}
 label{color:var(--ink2);margin:0}
@@ -55,7 +54,6 @@ input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(242,
 .btn-p:hover{background:#f57d36}
 .btn-p:active{background:#e05c10}
 .btn:focus-visible,.opt:focus-visible,.back:focus-visible,.link:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
-.small{font-size:14px;color:var(--ink2);margin:14px 0 0}
 
 /* quiz */
 .qhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
@@ -142,17 +140,16 @@ window.QUIZ_CONFIG = {
   // Where results go: the Zapier catch hook that adds each one to the Google Sheet. Leave blank to test without saving.
   sheetUrl: "https://hooks.zapier.com/hooks/catch/5948508/zcvCyww1mCgN6qYO/",
   // Shown in the header, on the result card and in the venue reveal.
-  eventName: "CR Smith Awards"
+  eventName: "CR Smith Awards 2026"
 };
 </script>
 
 <div class="wrap">
-  <header class="top"><b data-event>CR Smith Awards</b><span id="venue-top">Venue to be revealed</span></header>
+  <header class="top"><b data-event>CR Smith Awards 2026</b><span id="venue-top">Venue to be revealed</span></header>
 
   <main>
     <section id="s-start" class="screen">
       <div class="clue-box bleed" aria-hidden="true"><img class="clue" src="images/clue.jpg" alt="" width="1120" height="560"></div>
-      <p class="kicker">Ten questions. Ten animals.</p>
       <h1 class="title">Which <span class="g">animal</span> matches your selling style?</h1>
       <p class="lead">Tell us how you sell and we’ll match you to one of ten animals. Once you have your result, we’ll reveal where this year’s awards will be held.</p>
       <form id="start-form" class="start" novalidate>
@@ -161,7 +158,6 @@ window.QUIZ_CONFIG = {
         <p class="err" id="name-err" hidden>Enter your name to start.</p>
         <button class="btn btn-p" type="submit">Start the quiz</button>
       </form>
-      <p class="small">Your name, answers and result go to the awards team. Answer honestly: there are no wrong answers.</p>
     </section>
 
     <section id="s-quiz" class="screen" hidden>
@@ -180,7 +176,7 @@ window.QUIZ_CONFIG = {
 
     <section id="s-result" class="screen" hidden>
       <article class="card" id="card">
-        <p class="card-top" data-event>CR Smith Awards</p>
+        <p class="card-top" data-event>CR Smith Awards 2026</p>
         <div class="ph-big"><img id="r-img" alt="" width="1080" height="1350"></div>
         <div class="card-text">
           <p class="who" id="r-who">Name</p>
@@ -194,7 +190,7 @@ window.QUIZ_CONFIG = {
       <aside class="venue" id="venue">
         <span class="lbl">This year’s venue</span>
         <h2>Edinburgh Zoo</h2>
-        <p>The animals were the clue. This year’s <span data-event>CR Smith Awards</span> will be held at Edinburgh Zoo, home to all ten animals in this quiz.</p>
+        <p>The animals were the clue. The <span data-event>CR Smith Awards 2026</span> will be held at Edinburgh Zoo, home to all ten animals in this quiz.</p>
       </aside>
       <p class="blurb" id="r-blurb"></p>
       <article class="notes">
@@ -221,7 +217,7 @@ window.QUIZ_CONFIG = {
 
 <script>
 {
-const CFG = window.QUIZ_CONFIG = Object.assign({ sheetUrl: "", eventName: "CR Smith Awards" }, window.QUIZ_CONFIG || {});
+const CFG = window.QUIZ_CONFIG = Object.assign({ sheetUrl: "", eventName: "CR Smith Awards 2026" }, window.QUIZ_CONFIG || {});
 
 /*DATA*/
 const ANIMALS = [
@@ -338,17 +334,23 @@ const ANIMALS = [
 
 // Each answer gives 2 points to its main animal (p) and 1 to a runner-up (s).
 // k is the short column heading used in the Google Sheet.
+// The questions follow a rep's day: calls come in, the afternoon meeting, the calls, the gap between them, looking back.
 const QUESTIONS = [
-  { k: "First thing", q: "Your diary for the day has just arrived. What do you do first?", o: [
-    { t: "Look up every address, so I know each property before I arrive.", p: "anteater", s: "meerkat" },
-    { t: "Think about how I’ll make each visit one they’ll remember.", p: "lion", s: "capybara" },
-    { t: "Head straight out. The first appointment sets the tone for the day.", p: "tiger", s: "rhino" },
-    { t: "Plan the day so every visit gets the time it deserves.", p: "koala", s: "sloth" } ] },
-  { k: "Arriving", q: "You pull up outside the customer’s home. What do you notice first?", o: [
-    { t: "The back door needs replacing too. This could be a bigger job.", p: "meerkat", s: "tiger" },
-    { t: "It’s in a conservation area, so I start thinking about the options.", p: "chimp", s: "anteater" },
-    { t: "A dog at the window. That’s an easy way to start the conversation.", p: "capybara", s: "koala" },
-    { t: "Whether I’m ready: on time, well presented, brochure to hand.", p: "penguin", s: "lion" } ] },
+  { k: "First thing", q: "Your calls for the day have just come in. What do you do first?", o: [
+    { t: "Look up each address, so I know the property before I arrive.", p: "anteater", s: "meerkat" },
+    { t: "Think about how I’ll make each call one they’ll remember.", p: "lion", s: "capybara" },
+    { t: "Start thinking about how I’ll get each one over the line.", p: "tiger", s: "rhino" },
+    { t: "Plan my day around them so neither call feels rushed.", p: "koala", s: "sloth" } ] },
+  { k: "Figures", q: "The figures come up at the afternoon meeting. What’s your first thought?", o: [
+    { t: "I already know where I stand. I keep track as I go.", p: "meerkat", s: "tiger" },
+    { t: "I want to be at the top, and I want the team to see it.", p: "lion", s: "penguin" },
+    { t: "I message whoever’s top to congratulate them.", p: "capybara", s: "chimp" },
+    { t: "I’m more interested in how the month is going than in one day.", p: "anteater", s: "sloth" } ] },
+  { k: "Arriving", q: "You pull up outside the customer’s home. What do you do before you knock?", o: [
+    { t: "Take a look at the front of the house: the windows, the door, anything else that might need doing.", p: "meerkat", s: "tiger" },
+    { t: "Read over the call details again and think through their options.", p: "chimp", s: "anteater" },
+    { t: "Think about how I’ll break the ice.", p: "capybara", s: "koala" },
+    { t: "Check I’m ready: on time, well presented, brochure to hand.", p: "penguin", s: "lion" } ] },
   { k: "Only getting prices", q: "The customer opens with: “We’re only getting prices. We’re not buying today.”", o: [
     { t: "“That’s fine. Let me show you everything anyway, so you can compare properly.”", p: "rhino", s: "lion" },
     { t: "“Understood. And if everything’s right today, what would stop you going ahead?”", p: "tiger", s: "chimp" },
@@ -360,30 +362,25 @@ const QUESTIONS = [
     { t: "I share a story of my own, then steer us back to the job.", p: "lion", s: "rhino" },
     { t: "I listen while I take rough sizes and notes.", p: "anteater", s: "penguin" } ] },
   { k: "Demonstration", q: "What’s the strongest part of your demonstration?", o: [
-    { t: "Letting them test it for themselves: the locks, the strength, the finish.", p: "rhino", s: "tiger" },
-    { t: "Covering every point properly: A-rated, Secured by Design, the ten-year guarantee.", p: "penguin", s: "anteater" },
-    { t: "Helping them picture their home when it’s finished, then giving them time.", p: "sloth", s: "koala" },
-    { t: "Samples and cutaways, so they can see exactly how it’s made.", p: "chimp", s: "lion" } ] },
+    { t: "Letting them try the openers and handles for themselves.", p: "rhino", s: "tiger" },
+    { t: "Covering every point properly: security, energy efficiency, the guarantee.", p: "penguin", s: "anteater" },
+    { t: "Helping them picture their home when it’s finished, then giving them time.", p: "koala", s: "sloth" },
+    { t: "Showing them the styles and colours, and working out together what suits their home.", p: "chimp", s: "lion" } ] },
   { k: "Don’t know", q: "A customer asks something you don’t know the answer to.", o: [
     { t: "Work it out with them there and then.", p: "chimp", s: "meerkat" },
-    { t: "Call the office and get the right answer before I leave.", p: "penguin", s: "capybara" },
+    { t: "Call the office and get the right answer before I leave.", p: "penguin", s: "chimp" },
     { t: "Answer what I can with confidence and confirm the rest afterwards.", p: "lion", s: "rhino" },
     { t: "Tell them I’ll find out and come back to them, and make sure I do.", p: "koala", s: "sloth" } ] },
   { k: "Think about it", q: "The customer says: “We need to think about it.”", o: [
     { t: "“Of course. Which part would you like to think over?”", p: "tiger", s: "anteater" },
     { t: "“That’s fine. I’ll leave everything with you and give you a call next week.”", p: "sloth", s: "penguin" },
-    { t: "“Could we do it in stages? Doors this year, windows next spring.”", p: "chimp", s: "meerkat" },
+    { t: "“Could we do it in stages? The front of the house now, then the back.”", p: "chimp", s: "meerkat" },
     { t: "“Is it the price, the product or something else? Let’s talk it through.”", p: "rhino", s: "lion" } ] },
-  { k: "Figures", q: "The day’s figures come up at the afternoon meeting. What’s your first thought?", o: [
-    { t: "I already know where I stand. I keep track as I go.", p: "meerkat", s: "tiger" },
-    { t: "I want to be at the top, and I want the team to see it.", p: "lion", s: "penguin" },
-    { t: "I message whoever’s top to congratulate them.", p: "capybara", s: "chimp" },
-    { t: "I’m more interested in the trend over the month than one day.", p: "anteater", s: "sloth" } ] },
-  { k: "Between visits", q: "You have half an hour between appointments. How do you use it?", o: [
+  { k: "Between calls", q: "You’ve got time before your next call. How do you use it?", o: [
     { t: "Plan how I’ll ask for the decision at the next one.", p: "tiger", s: "rhino" },
-    { t: "Finish the paperwork from the last visit properly.", p: "penguin", s: "anteater" },
-    { t: "Send a quick thank-you to the customer I’ve just left.", p: "capybara", s: "sloth" },
-    { t: "Think back over the last visit and anything I might have missed.", p: "koala", s: "chimp" } ] },
+    { t: "Finish the paperwork from the last call properly.", p: "penguin", s: "anteater" },
+    { t: "Send a quick thank-you to the customer I’ve just left.", p: "sloth", s: "capybara" },
+    { t: "Nip to McDonald’s for a quick bite.", p: "capybara", s: "koala" } ] },
   { k: "Proudest sale", q: "Which kind of sale are you proudest of?", o: [
     { t: "A customer who came back years later and asked for me by name.", p: "sloth", s: "koala" },
     { t: "A big job where I had the answer to every technical question.", p: "anteater", s: "penguin" },
@@ -443,14 +440,18 @@ function choose(j) {
 }
 
 function score(ans) {
-  const pts = {}, prim = {}, last = {};
-  ANIMALS.forEach(a => { pts[a.id] = 0; prim[a.id] = 0; last[a.id] = -1; });
+  const pts = {}, prim = {};
+  ANIMALS.forEach(a => { pts[a.id] = 0; prim[a.id] = 0; });
   ans.forEach((j, i) => {
     const o = QUESTIONS[i] && QUESTIONS[i].o[j];
     if (!o) return;
-    pts[o.p] += 2; pts[o.s] += 1; prim[o.p]++; last[o.p] = i;
+    pts[o.p] += 2; pts[o.s] += 1; prim[o.p]++;
   });
-  const order = ANIMALS.map(a => a.id).sort((x, y) => pts[y] - pts[x] || prim[y] - prim[x] || last[y] - last[x]);
+  // A tie goes to the animal picked as the main answer more often. Any tie left is settled by a number worked out
+  // from the answers, so the same answers always give the same animal and no animal is favoured.
+  const n = ANIMALS.length, seed = ans.reduce((h, j, i) => h + (j + 1) * (i + 1), 0) % n;
+  const rank = id => (ANIMALS.findIndex(a => a.id === id) - seed + n) % n;
+  const order = ANIMALS.map(a => a.id).sort((x, y) => pts[y] - pts[x] || prim[y] - prim[x] || rank(x) - rank(y));
   return { win: order[0], runner: order[1] };
 }
 
