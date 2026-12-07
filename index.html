@@ -343,50 +343,50 @@ const ANIMALS = [
 // The questions follow a rep's day: calls come in, the afternoon meeting, the calls, the gap between them, looking back.
 const QUESTIONS = [
   { k: "First thing", q: "Your calls for the day have just come in. What do you do first?", o: [
-    { t: "Look up each address, so I know the property before I arrive.", p: "anteater", s: "meerkat" },
-    { t: "Think about how I’ll make each call one they’ll remember.", p: "lion", s: "capybara" },
+    { t: "Look up each address, so I know the property before I arrive.", p: "anteater", s: "penguin" },
+    { t: "Read why each customer got in touch, so I know what they’re really after.", p: "koala", s: "chimp" },
     { t: "Start thinking about how I’ll get each one over the line.", p: "tiger", s: "rhino" },
-    { t: "Plan my day around them so neither call feels rushed.", p: "koala", s: "sloth" } ] },
+    { t: "Think about how I’ll make a great first impression.", p: "lion", s: "capybara" } ] },
   { k: "Figures", q: "The figures come up at the afternoon meeting. What’s your first thought?", o: [
-    { t: "I already know where I stand. I keep track as I go.", p: "meerkat", s: "tiger" },
+    { t: "I already know where I stand. I keep track as I go.", p: "meerkat", s: "anteater" },
     { t: "I want to be at the top, and I want the team to see it.", p: "lion", s: "penguin" },
-    { t: "I message whoever’s top to congratulate them.", p: "capybara", s: "chimp" },
+    { t: "I message whoever’s top to congratulate them.", p: "capybara", s: "koala" },
     { t: "I’m more interested in how the month is going than in one day.", p: "anteater", s: "sloth" } ] },
   { k: "Arriving", q: "You pull up outside the customer’s home. What do you do before you knock?", o: [
-    { t: "Take a look at the front of the house: the windows, the door, anything else that might need doing.", p: "meerkat", s: "tiger" },
-    { t: "Read over the call details again and think through their options.", p: "chimp", s: "anteater" },
+    { t: "Take a look at the house and start working out what would suit it.", p: "chimp", s: "meerkat" },
+    { t: "Have a look along the street: the neighbours might need work done too.", p: "meerkat", s: "tiger" },
     { t: "Think about how I’ll break the ice.", p: "capybara", s: "koala" },
-    { t: "Check I’m ready: on time, well presented, brochure to hand.", p: "penguin", s: "lion" } ] },
+    { t: "Check I’m ready: on time, well presented, brochure to hand.", p: "penguin", s: "anteater" } ] },
   { k: "Only getting prices", q: "The customer opens with: “We’re only getting prices. We’re not buying today.”", o: [
     { t: "“That’s fine. Let me show you everything anyway, so you can compare properly.”", p: "rhino", s: "lion" },
-    { t: "“Understood. And if everything’s right today, what would stop you going ahead?”", p: "tiger", s: "chimp" },
-    { t: "“No problem. What made you start looking?”", p: "koala", s: "capybara" },
+    { t: "“Understood. And if everything’s right today, what would stop you going ahead?”", p: "tiger", s: "rhino" },
+    { t: "“No problem. What made you start looking?”", p: "koala", s: "chimp" },
     { t: "“No rush at all. Take your time, and I’ll be here when you’re ready.”", p: "sloth", s: "meerkat" } ] },
   { k: "Off topic", q: "The customer wants to talk about everything except windows and doors.", o: [
     { t: "Happy to. Getting to know them matters as much as the product.", p: "capybara", s: "koala" },
     { t: "I listen for useful details: their plans, their budget, other rooms they’re thinking about.", p: "meerkat", s: "chimp" },
     { t: "I share a story of my own, then steer us back to the job.", p: "lion", s: "rhino" },
-    { t: "I listen while I take rough sizes and notes.", p: "anteater", s: "penguin" } ] },
+    { t: "I listen while I take rough sizes and notes.", p: "penguin", s: "anteater" } ] },
   { k: "Demonstration", q: "What’s the strongest part of your demonstration?", o: [
     { t: "Letting them try the openers and handles for themselves.", p: "rhino", s: "tiger" },
-    { t: "Covering every point properly: security, energy efficiency, the guarantee.", p: "penguin", s: "anteater" },
+    { t: "Covering every point properly: security, energy efficiency, the guarantee.", p: "anteater", s: "penguin" },
     { t: "Helping them picture their home when it’s finished, then giving them time.", p: "koala", s: "sloth" },
     { t: "Showing them the styles and colours, and working out together what suits their home.", p: "chimp", s: "lion" } ] },
   { k: "Don’t know", q: "A customer asks something you don’t know the answer to.", o: [
     { t: "Work it out with them there and then.", p: "chimp", s: "meerkat" },
     { t: "Call the office and get the right answer before I leave.", p: "penguin", s: "chimp" },
-    { t: "Answer what I can with confidence and confirm the rest afterwards.", p: "lion", s: "rhino" },
+    { t: "Answer what I can with confidence and confirm the rest afterwards.", p: "lion", s: "tiger" },
     { t: "Tell them I’ll find out and come back to them, and make sure I do.", p: "koala", s: "sloth" } ] },
   { k: "Think about it", q: "The customer says: “We need to think about it.”", o: [
-    { t: "“Of course. Which part would you like to think over?”", p: "tiger", s: "anteater" },
-    { t: "“That’s fine. I’ll leave everything with you and give you a call next week.”", p: "sloth", s: "penguin" },
+    { t: "“Of course. Which part would you like to think over?”", p: "tiger", s: "rhino" },
+    { t: "“That’s fine. I’ll leave everything with you and give you a call next week.”", p: "sloth", s: "capybara" },
     { t: "“Could we do it in stages? The front of the house now, then the back.”", p: "chimp", s: "meerkat" },
     { t: "“Is it the price, the product or something else? Let’s talk it through.”", p: "rhino", s: "lion" } ] },
   { k: "Between calls", q: "You’ve got time before your next call. How do you use it?", o: [
-    { t: "Plan how I’ll ask for the decision at the next one.", p: "tiger", s: "rhino" },
+    { t: "Plan how I’ll ask for the decision at the next one.", p: "tiger", s: "lion" },
     { t: "Finish the paperwork from the last call properly.", p: "penguin", s: "anteater" },
     { t: "Send a quick thank-you to the customer I’ve just left.", p: "sloth", s: "capybara" },
-    { t: "Nip to McDonald’s for a quick bite.", p: "capybara", s: "koala" } ] },
+    { t: "Nip to McDonald’s for a quick bite.", p: "capybara", s: "sloth" } ] },
   { k: "Proudest sale", q: "Which kind of sale are you proudest of?", o: [
     { t: "A customer who came back years later and asked for me by name.", p: "sloth", s: "koala" },
     { t: "A big job where I had the answer to every technical question.", p: "anteater", s: "penguin" },
@@ -447,18 +447,19 @@ function choose(j) {
 }
 
 function score(ans) {
-  const pts = {}, prim = {};
-  ANIMALS.forEach(a => { pts[a.id] = 0; prim[a.id] = 0; });
+  const pts = {}, prim = {}, last = {};
+  ANIMALS.forEach(a => { pts[a.id] = 0; prim[a.id] = 0; last[a.id] = -1; });
   ans.forEach((j, i) => {
     const o = QUESTIONS[i] && QUESTIONS[i].o[j];
     if (!o) return;
     pts[o.p] += 2; pts[o.s] += 1; prim[o.p]++;
+    // When each animal last scored: a later question beats an earlier one, and a main answer beats a second answer.
+    last[o.p] = i * 2 + 1; last[o.s] = Math.max(last[o.s], i * 2);
   });
-  // A tie goes to the animal picked as the main answer more often. Any tie left is settled by a number worked out
-  // from the answers, so the same answers always give the same animal and no animal is favoured.
-  const n = ANIMALS.length, seed = ans.reduce((h, j, i) => h + (j + 1) * (i + 1), 0) % n;
-  const rank = id => (ANIMALS.findIndex(a => a.id === id) - seed + n) % n;
-  const order = ANIMALS.map(a => a.id).sort((x, y) => pts[y] - pts[x] || prim[y] - prim[x] || rank(x) - rank(y));
+  // A tie goes to the animal picked as the main answer more often, then to the one from the rep's later answers.
+  const order = ANIMALS.map(a => a.id).sort((x, y) => pts[y] - pts[x] || prim[y] - prim[x] || last[y] - last[x]);
+  // Tapping A all the way down gets the Sloth, whatever the answers add up to.
+  if (ans.length === QUESTIONS.length && ans.every(j => j === 0)) return { win: "sloth", runner: order.find(id => id !== "sloth") };
   return { win: order[0], runner: order[1] };
 }
 
